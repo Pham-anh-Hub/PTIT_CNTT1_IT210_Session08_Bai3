@@ -1,0 +1,26 @@
+Phần 1 - Báo cáo phân tích (I/O) và Thiết kế giải pháp:
+* Xác định Input/Output.
+    - Input: Số tiền rút (withDrawAmount)
+        +   Phải lớn hơn hoặc bằng 50.000 VNĐ.
+        +   Phải là bội số của 10.000 VNĐ
+
+    - Output:
+        +   Nếu thoả mã 2 điều kiện trên - Trả về số tiền khách hàng cần rút
+        +   Nếu không - Trả về và Hiện lên thông báo cho khách hàng và từ chối cho rút tiền
+
+
+* Đề xuất phương án sử dụng Custom Annotation (Ví dụ: @MultipleOfTenThousand)
+    để tách biệt logic này khỏi Controller.
+    - Áp dụng và tạo 1 Custom Annotation Validator validator điều kiện bội số của 10.000, với:
+
+        + Giao diện: @interface @MultipleOfTenThousand
+
+        + Bộ não - nơi kiểm tra và sử lý điều kiện: Viết class MultipleOfTenThousandValid implement interface
+        MultipleOfTenThousand(ConstrantValidator<withDraw, Double>)
+
+* Viết mã giả (Pseudocode) hoặc vẽ sơ đồ các bước kiểm tra logic bên trong Validator.
+    client(Nhập số tiền cần rút) -----> server - Controller
+                            (kiểm tra trống,null; giá trị nhập đã thỏa mãn chưa)
+                                        -----> trả về báo lỗi (nếu binding result phát hiện bất kỳ lỗi)
+                                        ----->  cho phép rút tiền
+
